@@ -538,6 +538,62 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.7529811
   m_Center: {x: 0, y: -0.03, z: -0.0021334365}
+--- !u!1 &423083888
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 423083889}
+  - component: {fileID: 423083890}
+  m_Layer: 0
+  m_Name: Spawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &423083889
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423083888}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1386287673}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &423083890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423083888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac39b1cde5cb82540959d9f03f5f5e37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
+  PunchingCubeGO: {fileID: 7905377133491305862, guid: a86c41fad8801b94fba7edf1c9bcd301, type: 3}
+  DodgingCubeGO: {fileID: 764756488396849609, guid: 46234670b7ded104a9546cb500166046, type: 3}
+  Panel: {fileID: 5688371335790066682, guid: fc705bb120a8e4444b86f971125c9ff7, type: 3}
+  PanelSpawnPoint: {fileID: 610925496}
+  LeftJabSpawnPoint: {fileID: 944402110}
+  RightJabSpawnPoint: {fileID: 206616439}
+  LeftHookSpawnPoint: {fileID: 1593822564}
+  RightHookSpawnPoint: {fileID: 1314872872}
+  DuckSpawnPoint: {fileID: 1703538388}
+  ScoreManager: {fileID: 1654402104}
+  ComboInterval: 4
+  CubeInterval: 0.5
 --- !u!1 &610925495
 GameObject:
   m_ObjectHideFlags: 0
@@ -2065,6 +2121,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1654402105}
+  - {fileID: 423083889}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1521144199
@@ -2229,7 +2286,7 @@ GameObject:
   - component: {fileID: 1654402105}
   - component: {fileID: 1654402104}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: ScoreManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
