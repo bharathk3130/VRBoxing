@@ -32,20 +32,21 @@ public class Spawner : MonoBehaviour
     [Header("Settings")]
     public float ComboInterval = 4;
     public float CubeInterval = 0.5f;
-    
+
     // Combos
-    static CubeType[] _combo1 = { CubeType.LeftJab, CubeType.Duck, CubeType.RightHook };
-    static CubeType[] _combo2 = { CubeType.LeftJab, CubeType.LeftJab, CubeType.RightJab };
+    static CubeType[] _combo1 = { CubeType.LeftJab, CubeType.Duck, CubeType.RightHook, CubeType.LeftJab };
+    static CubeType[] _combo2 = { CubeType.LeftJab, CubeType.LeftJab, CubeType.RightJab, CubeType.LeftHook };
     static CubeType[] _combo3 = { CubeType.RightJab, CubeType.LeftJab, CubeType.Duck, CubeType.RightHook };
     static CubeType[] _combo4 = { CubeType.RightJab, CubeType.Duck, CubeType.LeftJab, CubeType.RightJab, CubeType.LeftHook };
     static CubeType[] _combo5 = { CubeType.RightJab, CubeType.Duck, CubeType.LeftJab, CubeType.RightJab, CubeType.LeftHook };
+    static CubeType[] _combo6 = { CubeType.LeftHook, CubeType.Duck, CubeType.RightHook, CubeType.LeftJab };
 
     // Make an array of combos and initialize it to the above 5 combos
-    CubeType[][] _combos = { _combo1, _combo2, _combo3, _combo4, _combo5 };
+    CubeType[][] _combos = { _combo1, _combo2, _combo3, _combo4, _combo5, _combo6 };
     
-    void Start()
+    public void StartSpawner()
     {
-        InvokeRepeating("SpawnRandomCombo", 1, ComboInterval);
+        InvokeRepeating("SpawnRandomCombo", 0, ComboInterval);
     }
 
     void SpawnRandomCombo()
