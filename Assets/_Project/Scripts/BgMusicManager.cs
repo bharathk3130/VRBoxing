@@ -3,7 +3,7 @@ using UnityEngine;
 public class BgMusicManager : MonoBehaviour
 {
     [Header("Music")]
-    [SerializeField] MusicDataSO _musicDataSO;
+    [SerializeField] SelectedSongDataSO _selectedSongData;
 
     [Header("References")]
     [SerializeField] AudioSource _audioSource;
@@ -11,33 +11,32 @@ public class BgMusicManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] float _delay = 0.3f;
-    [SerializeField] bool _playMusic = true;
 
     void Start()
     {
-        if (_playMusic)
-        {
+        // if (!_selectedSongData.Mute)
+        // {
             PlayMusic();
-        }
+        // }
 
         _spawner.StartSpawner();
     }
 
     void PlayMusic()
     {
-        float bpm = _musicDataSO.BPM;
+        float bpm = _selectedSongData.Song.BPM;
         float bps = bpm / 60;
         float interval = 1 / bps;
-        float multiplier = (int)_musicDataSO.BeatType;
+        float multiplier = (int)_selectedSongData.Song.BeatType;
         if (multiplier == 0)
             multiplier = 0.5f;
 
         float finalInterval = interval * multiplier;
 
         _spawner.CubeInterval = finalInterval;
-        _spawner.ComboInterval = finalInterval * 6;
+        _spawner.ComboInterval = finalInterval * 5;
 
-        _audioSource.clip = _musicDataSO.MusicClip;
+        _audioSource.clip = _selectedSongData.Song.MusicClip;
         Invoke(nameof(StartMusic), _delay);
     }
 

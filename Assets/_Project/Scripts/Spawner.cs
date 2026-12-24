@@ -53,7 +53,7 @@ public class Spawner : MonoBehaviour
     {
         int randomComboIndex = Random.Range(0, _combos.Length);
         CubeType[] combo = _combos[randomComboIndex];
-        SpawnPanel(combo);
+        // SpawnPanel(combo);
 
         StartCoroutine(SpawnCubes(combo));
     }
@@ -67,8 +67,6 @@ public class Spawner : MonoBehaviour
     
     IEnumerator SpawnCubes(CubeType[] cubeTypes)
     {
-        yield return new WaitForSeconds(CubeInterval);
-        
         foreach (CubeType cubeType in cubeTypes)
         {
             SpawnCube(cubeType);
@@ -91,6 +89,14 @@ public class Spawner : MonoBehaviour
         {
             PunchingCube punchingCube = cubeInstance.GetComponent<PunchingCube>();
             punchingCube.Initialize(cubeType, ScoreManager);
+
+            if (cubeType == CubeType.LeftHook)
+            {
+                cubeInstance.tag = "LeftHookCube";
+            } else if (cubeType == CubeType.RightHook)
+            {
+                cubeInstance.tag = "RightHookCube";
+            }
         }
     }
     
